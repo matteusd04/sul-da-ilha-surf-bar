@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noite: #0a1418;
+  --color-noite-alta: #102027;
+  --color-areia: #f5efe2;
+  --color-ambar: #e89e3c;
+  --color-espuma: #fbfaf6;
+  --font-titulo: var(--fonte-titulo), Georgia, serif;
+  --font-sans: var(--fonte-sans), system-ui, sans-serif;
+}
+
+:root {
+  --bg: #0b161a;
+  --ink: #f5efe2;
+  --accent: #e89e3c;
+  --u: 1px;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+/* Barra fixa cinematográfica (padrão Ember & Bun) */
+.cinema-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: calc(68 * var(--u));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(28 * var(--u));
+  pointer-events: none;
+}
+
+.cinema-nav > * {
+  pointer-events: auto;
+}
+
+.cinema-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cinema-pill-fill {
+  background: var(--accent);
+  color: #0a1418;
+  border-color: var(--accent);
+}
+
+.cinema-eb {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cinema-h {
+  font-family: var(--font-titulo);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: calc(52 * var(--u));
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+.cinema-p {
+  font-family: var(--font-titulo);
+  font-size: calc(23 * var(--u));
+  line-height: 1.38;
+  color: rgba(245, 239, 226, 0.86);
+}
+
+/* Mobile / retrato */
+@media (max-width: 820px) {
+  .cinema-nav {
+    height: 64px;
+    padding: 0 18px;
+  }
+
+  .cinema-eb {
+    font-size: 11px;
+  }
+
+  .cinema-h {
+    font-size: clamp(28px, 6.8vw, 44px);
+    line-height: 1.06;
+  }
+
+  .cinema-p {
+    font-size: clamp(15px, 3.6vw, 19px);
+    line-height: 1.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
